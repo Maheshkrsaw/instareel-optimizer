@@ -11,6 +11,12 @@ const router = express.Router();
 // In-memory store for tracking active FFmpeg jobs
 const activeJobs = new Map();
 
+// Ensure uploads and outputs directories exist on startup (Git doesn't track empty folders)
+const uploadsDir = path.join(__dirname, '../uploads');
+const outputsDir = path.join(__dirname, '../outputs');
+fs.mkdirSync(uploadsDir, { recursive: true });
+fs.mkdirSync(outputsDir, { recursive: true });
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, path.join(__dirname, '../uploads'));
